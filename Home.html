@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html> 
 <html lang="en" class="transition-colors duration-500">
 <head>
   <meta charset="UTF-8" />
@@ -74,9 +74,68 @@
         object-fit: contain;
         border-radius: 3px;
     }
+    /* Accessibility & new UI widgets */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 8px;
+      background: #111827;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 4px;
+      z-index: 60;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 8px; outline: 3px solid #60a5fa; }
+
+    #back-to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background: #0ea5e9;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.2);
+      cursor: pointer;
+      z-index: 60;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    #contact-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 86px;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #10b981;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.15);
+      transition: transform 0.15s ease;
+    }
+
+    #contact-modal { display: none; }
+    #contact-modal.open { display: block; }
+
+    /* better keyboard focus styles */
+    :focus-visible { outline: 3px solid rgba(59,130,246,0.75); outline-offset: 2px; }
   </style>
 </head>
 <body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-500 overflow-x-hidden">
+  <a href="#page-content" class="skip-link" aria-label="Skip to content">Skip to content</a>
 
   <nav class="flex justify-between items-center p-4 shadow bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-40">
     <h1 class="font-bold text-xl flex items-center space-x-2">
@@ -230,6 +289,8 @@
           </div>
       </div>
   </div>
+
+
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
