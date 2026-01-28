@@ -8,6 +8,75 @@
     tailwind.config = { darkMode: "class" };
   </script>
   <title>Shop</title>
+  <!-- SEO meta tags -->
+  <meta name="description" content="My Shop — browse electronics, appliances, fashion & more. Discover daily deals, fast shipping, and secure checkout.">
+  <link rel="canonical" href="/">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph / Facebook -->
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="My Shop — Best Deals on Electronics, Fashion & Home" />
+  <meta property="og:description" content="Discover top products, daily deals, and free shipping options on My Shop. Shop now!" />
+  <meta property="og:url" content="/" />
+  <meta property="og:site_name" content="My Shop" />
+  <meta property="og:image" content="https://via.placeholder.com/1200x630?text=My+Shop" />
+  <meta property="og:image:alt" content="My Shop banner" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@myshop" />
+  <meta name="twitter:title" content="My Shop — Best Deals on Electronics, Fashion & Home" />
+  <meta name="twitter:description" content="Discover top products, daily deals, and free shipping options on My Shop. Shop now!" />
+  <meta name="twitter:image" content="https://via.placeholder.com/1200x630?text=My+Shop" />
+  <meta name="twitter:image:alt" content="My Shop banner" />
+  <!-- Structured Data: Organization & WebSite -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "My Shop",
+        "url": "/",
+        "logo": "https://via.placeholder.com/300x60?text=My+Shop",
+        "sameAs": []
+      },
+      {
+        "@type": "WebSite",
+        "url": "/",
+        "name": "My Shop",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "/search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
+  }
+  </script>
+  <script>
+    (function updateSiteUrls(){
+      try {
+        const origin = location.origin || '';
+        const can = document.querySelector('link[rel="canonical"]'); if(can) can.href = origin + '/';
+        const ogUrl = document.querySelector('meta[property="og:url"]'); if(ogUrl) ogUrl.setAttribute('content', origin + '/');
+        document.querySelectorAll('script[type="application/ld+json"]').forEach(s=>{
+          try{
+            const txt = s.textContent;
+            if(txt && txt.indexOf('https://www.flipkart.com')!==-1){ s.textContent = txt.replace(/https:\/\/www\.flipkart\.com/g, origin); }
+            // If Organization/WebSite objects are present without origin, ensure they include the origin
+          }catch(e){}
+        });
+      } catch(e){}
+    })();
+  </script>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0ea5e9">
+  <link rel="preconnect" href="https://via.placeholder.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="image" href="https://via.placeholder.com/1200x630?text=My+Shop">
   <style>
     .animate-bounce-once { animation: bounce 0.5s; }
     @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-5px);} }
@@ -57,6 +126,14 @@
         0% { color: #10B981; transform: scale(1.1); }
         100% { color: inherit; transform: scale(1); }
     }
+
+    /* Wishlist animations */
+    .wishlist-open { transform: translateX(0) !important; transition: transform 0.36s cubic-bezier(.2,.9,.2,1); }
+    .count-pulse { animation: countPulse 0.7s ease-out; }
+    @keyframes countPulse { 0%{ transform: scale(1); } 30%{ transform: scale(1.3); } 60%{ transform: scale(0.95); } 100%{ transform: scale(1); } }
+    .heart-bounce { animation: heartBounce 0.45s ease-out; }
+    @keyframes heartBounce { 0%{ transform: scale(1); } 40%{ transform: scale(1.35); } 100%{ transform: scale(1); } }
+
     .qty-btn {
         width: 28px;
         height: 28px;
@@ -87,6 +164,11 @@
       transition: top 0.2s ease;
     }
     .skip-link:focus { top: 8px; outline: 3px solid #60a5fa; }
+
+    /* breadcrumbs */
+    nav#breadcrumbs ol { display:flex; align-items:center; gap:0.5rem; list-style:none; padding:0; margin:0; }
+    nav#breadcrumbs a { color: inherit; }
+
 
     #back-to-top {
       position: fixed;
@@ -132,6 +214,43 @@
 
     /* better keyboard focus styles */
     :focus-visible { outline: 3px solid rgba(59,130,246,0.75); outline-offset: 2px; }
+
+    /* SEO diagnostics panel */
+    #seo-toggle {
+      position: fixed;
+      left: 14px;
+      bottom: 18px;
+      z-index: 80;
+      background: #111827;
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.2);
+    }
+    #seo-diagnostics {
+      position: fixed;
+      left: 14px;
+      bottom: 64px;
+      width: 360px;
+      max-height: 48vh;
+      overflow: auto;
+      z-index: 80;
+      background: #fff;
+      color: #111827;
+      border-radius: 8px;
+      padding: 12px;
+      box-shadow: 0 12px 40px rgba(2,6,23,0.2);
+      font-size: 13px;
+    }
+    #seo-diagnostics .ok { color: #065f46; }
+    #seo-diagnostics .warn { color: #b45309; }
+    #seo-diagnostics .error { color: #991b1b; }
+    #seo-diagnostics h4 { margin:0 0 8px 0; font-weight:700; }
+    #seo-diagnostics ul { margin:0; padding-left:1rem; }
+    #seo-diagnostics .meta-list { font-size:12px; color:#6b7280; }
+
   </style>
 </head>
 <body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-500 overflow-x-hidden">
@@ -150,6 +269,11 @@
         <span>Theme</span>
         <span id="theme-icon">🌙</span>
       </button>
+      <button id="wishlist-btn" class="relative flex items-center space-x-2 px-4 py-2 rounded-md border border-gray-300 dark:border-gray-600 text-sm transition-all duration-200 hover:scale-105 active:scale-95">
+        <span>Wishlist</span>
+        <span>💖</span>
+        <span id="wishlist-count" class="absolute -top-2 -right-3 bg-pink-500 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+      </button>
       <button id="cart-btn" class="relative flex items-center space-x-2 px-4 py-2 rounded-md text-white bg-blue-500 hover:bg-blue-600 text-sm font-semibold transition-all duration-200 hover:scale-105 active:scale-95">
         <span>Cart</span>
         <span>🛒</span>
@@ -160,8 +284,17 @@
 
   <div id="page-content">
     <div class="p-4 bg-gray-100 dark:bg-gray-800 flex justify-center">
-        <input type="search" id="search-bar" placeholder="Search for products..." class="w-full max-w-lg p-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      <div class="relative w-full max-w-lg">
+        <input type="search" id="search-bar" aria-autocomplete="list" aria-controls="search-suggestions" aria-expanded="false" placeholder="Search for products..." autocomplete="off" class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <div id="search-suggestions" class="absolute left-0 right-0 mt-1 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-md hidden z-50" role="listbox" aria-label="Search suggestions"></div>
+      </div>
     </div>
+
+    <nav id="breadcrumbs" class="p-4 mx-6 text-sm text-gray-600 dark:text-gray-300" aria-label="Breadcrumb">
+      <ol class="flex items-center space-x-2">
+        <li><a href="#/" class="text-blue-600 hover:underline">Home</a></li>
+      </ol>
+    </nav>
 
     <hr class="border-gray-200 dark:border-gray-700 mx-6 mt-6">
     <h2 class="text-2xl font-bold my-4 text-center">All Products</h2>
@@ -179,6 +312,7 @@
       </div>
     </div>
     <main id="product-grid" class="p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></main>
+    <div class="p-6 text-center"><button id="load-more" class="px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300 hidden">Load more</button></div>
     
     <hr class="border-gray-200 dark:border-gray-700 mx-6">
     
@@ -206,6 +340,68 @@
         <div id="seasonal-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
     </section>
 
+  </div>
+
+  <section id="product-page" class="hidden fixed inset-0 z-50 overflow-auto bg-white dark:bg-gray-900 p-6">
+    <div class="max-w-5xl mx-auto">
+      <button id="product-page-close" class="text-gray-500 hover:text-red-500 text-2xl float-right">&times;</button>
+      <div id="product-page-content" class="mt-6 bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+        <!-- populated by JS when a product page is shown -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated wishlist page (deep link: #/wishlist) -->
+  <section id="wishlist-page" class="hidden fixed inset-0 z-50 overflow-auto bg-white dark:bg-gray-900 p-6">
+    <div class="max-w-5xl mx-auto">
+      <button id="wishlist-page-close" class="text-gray-500 hover:text-red-500 text-2xl float-right">&times;</button>
+      <div id="wishlist-page-content" class="mt-6 bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+        <div class="flex justify-between items-center mb-4 flex-wrap gap-4">
+          <div>
+            <h1 class="text-2xl font-bold">Your Wishlist</h1>
+            <select id="wishlist-template" class="mt-2 p-2 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-sm">
+              <option value="">Create Template...</option>
+              <option value="birthday">🎂 Birthday Wishlist</option>
+              <option value="anniversary">💍 Anniversary Wishlist</option>
+              <option value="wedding">💒 Wedding Registry</option>
+              <option value="holiday">🎄 Holiday Wishlist</option>
+            </select>
+          </div>
+          <div class="flex gap-2">
+            <button id="wishlist-export" class="px-3 py-1 text-sm rounded bg-gray-500 text-white hover:bg-gray-600 transition-colors">📥 Export</button>
+            <button id="wishlist-share" class="px-3 py-1 text-sm rounded bg-green-500 text-white hover:bg-green-600 transition-colors">🔗 Share</button>
+            <button id="wishlist-share-social" class="px-3 py-1 text-sm rounded bg-blue-500 text-white hover:bg-blue-600 transition-colors">📱 Social</button>
+          </div>
+        </div>
+        <div class="mb-4 flex gap-2">
+          <input type="search" id="wishlist-search" placeholder="Search wishlist..." class="flex-grow p-2 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <select id="wishlist-sort" class="p-2 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-sm">
+            <option value="name-asc">Name (A-Z)</option>
+            <option value="name-desc">Name (Z-A)</option>
+            <option value="price-asc">Price (Low to High)</option>
+            <option value="price-desc">Price (High to Low)</option>
+          </select>
+        </div>
+        <div id="wishlist-page-items" class="grid grid-cols-1 gap-4"></div>
+        <div id="wishlist-pagination" class="flex justify-center gap-2 mt-6"></div>
+        <div id="wishlist-empty" class="text-sm text-gray-500 mt-4">No items in wishlist.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEO Diagnostics Panel (toggle to inspect JSON-LD & meta tags locally) -->
+  <button id="seo-toggle" aria-expanded="false" title="Toggle SEO diagnostics">SEO check</button>
+  <button id="seo-export" title="Export current JSON-LD payloads">Export JSON-LD</button>
+  <div id="seo-diagnostics" hidden aria-hidden="true">
+    <h4>SEO & Structured Data Report</h4>
+    <div id="seo-results">Running diagnostics…</div>
+    <div class="mt-2 flex space-x-2">
+      <button id="seo-copy-report" class="px-2 py-1 rounded bg-gray-100 hover:bg-gray-200 text-sm">Copy report</button>
+      <button id="seo-export-product-json" class="px-2 py-1 rounded bg-gray-100 hover:bg-gray-200 text-sm">Export product JSON-LD</button>
+      <button id="seo-export-all-json" class="px-2 py-1 rounded bg-gray-100 hover:bg-gray-200 text-sm">Export all products JSON-LD</button>
+    </div>
+    <textarea id="seo-export-output" hidden style="width:100%;height:160px;margin-top:8px;font-size:12px;white-space:pre-wrap;"></textarea>
+    <div class="meta-list mt-2">Tip: Use <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Google Rich Results Test</a> and <a href="https://developers.facebook.com/tools/debug/" target="_blank" rel="noopener">Facebook Sharing Debugger</a> after deploying.</div>
   </div>
 
   <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
@@ -246,6 +442,23 @@
           </div>
 
           <button id="checkout" class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold text-base transition-all duration-300">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Wishlist modal -->
+  <div id="wishlist-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+    <div id="wishlist-sidebar" class="absolute right-0 top-0 h-full bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-lg flex flex-col p-6 overflow-y-auto transform translate-x-full transition-transform duration-300">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold">Your Wishlist</h2>
+        <button id="close-wishlist" class="text-gray-500 hover:text-red-500 text-2xl">&times;</button>
+      </div>
+      <div id="wishlist-items" class="flex-grow"></div>
+      <div class="border-t border-gray-200 dark:border-gray-600 pt-4 mt-4 flex items-center justify-between">
+        <p class="text-sm text-gray-500">You can move items to cart or remove them from the wishlist.</p>
+        <div class="flex items-center gap-2">
+          <button id="open-wishlist-page" class="px-3 py-1 text-sm rounded bg-gray-100">Open Wishlist Page</button>
+        </div>
       </div>
     </div>
   </div>
@@ -585,6 +798,12 @@
       const applyCouponBtn = document.getElementById('apply-coupon-btn');
       const couponCodeInput = document.getElementById('coupon-code');
       const couponMessage = document.getElementById('coupon-message');
+      // wishlist elements
+      const wishlistBtn = document.getElementById('wishlist-btn');
+      const wishlistModal = document.getElementById('wishlist-modal');
+      const wishlistSidebar = document.getElementById('wishlist-sidebar');
+      const closeWishlist = document.getElementById('close-wishlist');
+      const wishlistItems = document.getElementById('wishlist-items');
 
       // ----------------- Functions -----------------
 
@@ -638,8 +857,11 @@
 
     return `
       <div class="p-4 flex flex-col flex-grow">
+        <div class="h-44 w-full bg-gray-200 rounded-md mb-3 overflow-hidden flex items-center justify-center">
+          <img loading="lazy" width="600" height="400" src="https://via.placeholder.com/600x400?text=${encodeURIComponent(product.name)}" alt="${product.name}" class="object-cover w-full h-full">
+        </div>
         <div class="flex items-center justify-between mb-2">
-        <h2 class="font-bold text-base truncate mb-1" title="${product.name}">${product.name}</h2>
+        <h2 class="font-bold text-base truncate mb-1" title="${product.name}"><a href="#/product/${encodeURIComponent(product.name.toLowerCase().replace(/\s+/g,'-'))}-${product.id}" class="product-link text-current hover:underline">${product.name}</a></h2>
         <div class="ml-2">${dealBadge}</div>
         </div>
         <div class="flex justify-between items-center mb-2">
@@ -654,15 +876,21 @@
           <span class="line-through text-gray-400 text-sm font-normal ml-2">₹${product.mrp}</span>
         </p>
         <div class="text-sm text-green-500 mb-3">Save ₹${savings} (${product.discount}% off)</div>
-        <div class="flex space-x-2 mt-auto">
-          <button class="add-cart flex-1 flex items-center justify-center gap-x-2 px-3 py-2 bg-green-500 text-white rounded-lg transition-all duration-200 hover:bg-green-600 hover:scale-105 active:scale-95 font-semibold">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-            <span>Add</span>
-          </button>
-          <button class="buy-product flex-1 flex items-center justify-center gap-x-2 px-3 py-2 bg-blue-500 text-white rounded-lg transition-all duration-200 hover:bg-blue-600 hover:scale-105 active:scale-95 font-semibold">
-             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-             <span>Buy</span>
-          </button>
+        <div class="flex items-center justify-between mt-auto">
+          <div class="flex space-x-2">
+            <button class="add-cart flex-1 flex items-center justify-center gap-x-2 px-3 py-2 bg-green-500 text-white rounded-lg transition-all duration-200 hover:bg-green-600 hover:scale-105 active:scale-95 font-semibold">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+              <span>Add</span>
+            </button>
+            <button class="buy-product flex-1 flex items-center justify-center gap-x-2 px-3 py-2 bg-blue-500 text-white rounded-lg transition-all duration-200 hover:bg-blue-600 hover:scale-105 active:scale-95 font-semibold">
+               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+               <span>Buy</span>
+            </button>
+          </div>
+          <div class="flex items-center space-x-2">
+            <button class="wishlist-btn px-3 py-2 border rounded text-sm" aria-pressed="false" title="Add to wishlist">♥</button>
+            <button class="share-btn px-3 py-2 border rounded text-sm" title="Share">🔗</button>
+          </div>
         </div>
       </div>
     `;
@@ -809,6 +1037,9 @@
       }
 
       // sortBy: 'none' | 'price-asc' | 'price-desc' | 'discount-desc'
+      const PAGE_SIZE = 24;
+      let currentPage = 1;
+
       function renderProducts(categoryFilter = "all", searchTerm = "", sortBy = (localStorage.getItem('productSort') || 'none')) {
         const lowerCaseSearchTerm = searchTerm.toLowerCase();
         let filteredProducts = products.filter(p => {
@@ -826,11 +1057,31 @@
           filteredProducts.sort((a, b) => b.discount - a.discount);
         }
 
-        if (filteredProducts.length === 0) {
+        const total = filteredProducts.length;
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const pageItems = filteredProducts.slice(start, start + PAGE_SIZE);
+
+        if (pageItems.length === 0) {
             productGrid.innerHTML = `<p class="col-span-full text-center text-gray-500">No products found matching your criteria.</p>`;
         } else {
-            populateGrid(productGrid, filteredProducts);
+            populateGrid(productGrid, pageItems);
         }
+
+        const loadMoreBtn = document.getElementById('load-more');
+        if (start + PAGE_SIZE < total) {
+          loadMoreBtn.classList.remove('hidden');
+        } else {
+          loadMoreBtn.classList.add('hidden');
+        }
+
+        // update wishlist button states on cards
+        setTimeout(()=>{
+          document.querySelectorAll('.product-card').forEach(card=>{
+            const pid = Number(card.dataset.id);
+            const wb = card.querySelector('.wishlist-btn');
+            if(wb) wb.setAttribute('aria-pressed', wishlist.includes(pid));
+          });
+        }, 40);
       }
       
       function renderTrendingProducts() {
@@ -852,6 +1103,9 @@
         activeCategory = cat;
         renderProducts(cat, searchBar.value, (localStorage.getItem('productSort') || 'none'));
         updateCategoryButtons();
+        // update breadcrumb JSON-LD and visible breadcrumb when category changes
+        injectBreadcrumbJsonLd(cat);
+        updateBreadcrumbUI(cat);
       }
 
       function updateCategoryButtons() {
@@ -889,7 +1143,7 @@
       });
 
       document.getElementById('page-content').addEventListener('click', (event) => {
-        const target = event.target.closest('.add-cart, .buy-product');
+        const target = event.target.closest('.add-cart, .buy-product, .wishlist-btn, .share-btn');
         if (!target) return;
         
         const card = target.closest('.product-card');
@@ -909,13 +1163,21 @@
         }
 
         if (target.classList.contains('buy-product')) {
+          injectProductPageJsonLd(product);
           target.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> <span>Buying</span>`;
           target.classList.replace("bg-blue-500", "bg-orange-500");
           alert(`Bought ${product.name} for ₹${product.price}`);
-          setTimeout(() => {
-            target.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> <span>Buy</span>`;
-            target.classList.replace("bg-orange-500", "bg-blue-500");
-          }, 1500);
+          setTimeout(() => { target.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> <span>Buy</span>`; target.classList.replace("bg-orange-500", "bg-blue-500"); }, 1500);
+        }
+
+        if (target.classList.contains('wishlist-btn')) {
+          toggleWishlist(productId);
+          target.setAttribute('aria-pressed', wishlist.includes(productId));
+          renderWishlistCount();
+        }
+
+        if (target.classList.contains('share-btn')) {
+          shareProduct(product);
         }
       });
       
@@ -995,15 +1257,770 @@
         html.classList.add("dark");
       }
       setThemeIcon();
+
+      // Add product JSON-LD after products are generated so search engines can index product info
+      function injectProductJsonLd(productsArr) {
+        try {
+          const now = new Date();
+          const priceValidUntil = new Date(now.getTime() + 1000*60*60*24*30).toISOString().split('T')[0];
+          const items = productsArr.slice(0,20).map(p => {
+            const ratingValue = Number(p.rating) || 4.3;
+            const reviewCount = ((p.id * 37) % 400) + 5;
+            const availability = (p.id % 7 === 0) ? "https://schema.org/OutOfStock" : "https://schema.org/InStock";
+            const url = `${location.origin}/product/${encodeURIComponent(p.name.toLowerCase().replace(/\s+/g,'-'))}-${p.id}`;
+            return {
+              "@type": "Product",
+              "name": p.name,
+              "image": `https://via.placeholder.com/600x400?text=${encodeURIComponent(p.name)}`,
+              "description": `${p.name} — available at My Shop.`,
+              "sku": `SKU-${p.id}`,
+              "brand": {"@type": "Brand", "name": "My Shop"},
+              "aggregateRating": {"@type": "AggregateRating", "ratingValue": ratingValue, "reviewCount": reviewCount},
+              "offers": {
+                "@type": "Offer",
+                "url": url,
+                "priceCurrency": "INR",
+                "price": (p.price ? p.price.toString() : "0"),
+                "priceValidUntil": priceValidUntil,
+                "availability": availability
+              },
+              "url": url
+            };
+          });
+
+          // inject products @graph
+          const jsonLd = {"@context": "https://schema.org", "@graph": items};
+          const s = document.createElement('script');
+          s.type = 'application/ld+json';
+          s.text = JSON.stringify(jsonLd);
+          s.id = 'jsonld-products';
+          const prevProd = document.getElementById('jsonld-products'); if (prevProd) prevProd.remove();
+          document.head.appendChild(s);
+
+          // inject ItemList for the product listing (helps Google understand ordering)
+          const itemList = items.map((p, idx) => ({"@type":"ListItem","position": idx+1,"url": p.url}));
+          const itemListLd = {"@context":"https://schema.org","@type":"ItemList","itemListElement": itemList};
+          const s2 = document.createElement('script'); s2.type='application/ld+json'; s2.id='jsonld-itemlist'; s2.text = JSON.stringify(itemListLd);
+          const prevList = document.getElementById('jsonld-itemlist'); if(prevList) prevList.remove();
+          document.head.appendChild(s2);
+        } catch (err) {
+          // safe fallback: don't break app if JSON-LD generation fails
+          console.warn('Failed to inject JSON-LD', err);
+        }
+      }
+
+      // Inject a breadcrumb list JSON-LD. category = 'all' means homepage
+      function injectBreadcrumbJsonLd(category, product) {
+        try {
+          const prev = document.getElementById('jsonld-breadcrumb'); if (prev) prev.remove();
+          const itemList = [];
+          itemList.push({
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": `${location.origin}/`
+          });
+          if (category && category !== 'all') {
+            itemList.push({
+              "@type": "ListItem",
+              "position": itemList.length + 1,
+              "name": category,
+              "item": `${location.origin}/category/${encodeURIComponent(category.toLowerCase().replace(/\s+/g,'-'))}`
+            });
+          }
+          if (product && product.name) {
+            itemList.push({
+              "@type": "ListItem",
+              "position": itemList.length + 1,
+              "name": product.name,
+              "item": `${location.origin}/product/${encodeURIComponent(product.name.toLowerCase().replace(/\s+/g,'-'))}-${product.id}`
+            });
+          }
+          const jsonLd = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": itemList};
+          const s = document.createElement('script');
+          s.type = 'application/ld+json';
+          s.id = 'jsonld-breadcrumb';
+          s.text = JSON.stringify(jsonLd);
+          document.head.appendChild(s);
+        } catch (err) {
+          console.warn('Breadcrumb JSON-LD failed', err);
+        }
+      }
+
+      // Inject a single product page JSON-LD and update breadcrumbs
+      function injectProductPageJsonLd(product) {
+        try {
+          const prev = document.getElementById('jsonld-product'); if (prev) prev.remove();
+          const now = new Date();
+          const priceValidUntil = new Date(now.getTime() + 1000*60*60*24*30).toISOString().split('T')[0];
+          // include stored reviews from localStorage
+          const stored = getReviewsForProduct(product.id);
+          const reviews = (stored || []).slice(0,20).map(r=>({"@type":"Review","author":{"@type":"Person","name": r.author},"datePublished": r.date || now.toISOString().split('T')[0],"reviewBody": r.reviewBody,"reviewRating":{"@type":"Rating","ratingValue": String(Math.max(1,Math.min(5, r.rating)))}}));
+          // fallback to synthetic reviews if none
+          if(reviews.length === 0){ reviews.push({"@type":"Review","author":{"@type":"Person","name":"Priya"},"datePublished": now.toISOString().split('T')[0],"reviewBody": `Loved the ${product.name}! Great value for money.`,"reviewRating":{"@type":"Rating","ratingValue": String(Math.round(Number(product.rating)||4))}}); }
+
+          // compute aggregate from reviews if available
+          const ratingValue = reviews.length ? (reviews.reduce((s,r)=>s+Number(r.reviewRating.ratingValue),0)/reviews.length).toFixed(1) : (Number(product.rating)||4.3);
+          const reviewCount = Math.max(1, reviews.length);
+
+          const availability = (product.id % 7 === 0) ? "https://schema.org/OutOfStock" : "https://schema.org/InStock";
+          const canonicalUrl = `${location.origin}/product/${slugify(product.name)}-${product.id}`;
+          const jsonLd = {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": product.name,
+            "image": `https://via.placeholder.com/600x400?text=${encodeURIComponent(product.name)}`,
+            "description": `${product.name} — available at My Shop.`,
+            "sku": `SKU-${product.id}`,
+            "url": canonicalUrl,
+            "mainEntityOfPage": {"@type":"WebPage","@id": canonicalUrl},
+            "category": product.category,
+            "brand": {"@type": "Brand", "name": "My Shop"},
+            "aggregateRating": {"@type":"AggregateRating","ratingValue": ratingValue, "reviewCount": reviewCount},
+            "review": reviews,
+            "offers": {
+              "@type": "Offer",
+              "url": canonicalUrl,
+              "priceCurrency": "INR",
+              "price": (product.price ? product.price.toString() : "0"),
+              "priceValidUntil": priceValidUntil,
+              "availability": availability
+            }
+          };
+      const s = document.createElement('script');
+      s.type = 'application/ld+json';
+      s.id = 'jsonld-product';
+      s.text = JSON.stringify(jsonLd);
+      document.head.appendChild(s);
+      // also update breadcrumbs for product
+      injectBreadcrumbJsonLd(product.category, product);
+    } catch (err) {
+      console.warn('Product JSON-LD failed', err);
+    }
+  }
+
+  // helper: slugify
+  function slugify(s){ return encodeURIComponent(String(s||'').toLowerCase().replace(/\s+/g,'-')); }
+
+  function updateBreadcrumbUI(category, product){
+    const ol = document.querySelector('#breadcrumbs ol');
+    if(!ol) return;
+    ol.innerHTML = '';
+    const addSeparator = () => { const sep = document.createElement('li'); sep.className='text-gray-400'; sep.innerHTML = '<span class="mx-2">/</span>'; ol.appendChild(sep); };
+    const liHome = document.createElement('li');
+    liHome.innerHTML = '<a href="#/" class="text-blue-600 hover:underline">Home</a>';
+    ol.appendChild(liHome);
+    if(category && category !== 'all'){
+      addSeparator();
+      const liCat = document.createElement('li');
+      liCat.innerHTML = `<a href="#/category/${slugify(category)}" class="text-blue-600 hover:underline">${category}</a>`;
+      ol.appendChild(liCat);
+    }
+    if(product){
+      addSeparator();
+      const liProd = document.createElement('li');
+      liProd.innerHTML = `<span class="text-gray-500">${product.name}</span>`;
+      ol.appendChild(liProd);
+    }
+  }
+
+  function renderProductPageById(id){
+    const p = products.find(x => x.id === id);
+    if(!p) return;
+    const html = `
+      <div class="md:flex md:gap-8">
+        <div class="md:w-1/2">
+          <img src="https://via.placeholder.com/900x600?text=${encodeURIComponent(p.name)}" alt="${p.name}" class="w-full rounded-md">
+        </div>
+        <div class="md:w-1/2 mt-4 md:mt-0">
+          <div class="flex justify-between items-start">
+            <div>
+              <h1 class="text-2xl font-bold mb-2">${p.name}</h1>
+              <p class="text-sm text-gray-500 mb-2">${p.category} • Rating ${p.rating}</p>
+            </div>
+            <div class="flex space-x-2">
+              <button id="product-wishlist" class="px-3 py-2 border rounded" aria-pressed="false">♥ Wishlist</button>
+              <button id="product-share" class="px-3 py-2 border rounded">🔗 Share</button>
+            </div>
+          </div>
+
+          <p class="text-3xl font-extrabold mb-2">₹${p.price} <span class="line-through text-gray-400 text-base font-normal ml-2">₹${p.mrp}</span></p>
+          <p class="text-green-500 mb-4">Save ₹${p.mrp - p.price} (${p.discount}% off)</p>
+          <p class="mb-6 text-gray-700 dark:text-gray-300">${p.name} — add to cart or buy now.</p>
+          <div class="flex space-x-3 mt-4">
+            <button id="product-add-cart" class="px-4 py-2 bg-green-500 text-white rounded">Add to cart</button>
+            <button id="product-buy" class="px-4 py-2 bg-blue-500 text-white rounded">Buy now</button>
+          </div>
+
+          <div class="mt-6">
+            <h3 class="text-lg font-semibold">Reviews</h3>
+            <div id="product-reviews" class="mt-3 space-y-3"></div>
+            <form id="review-form" class="mt-4 space-y-2">
+              <input id="reviewer-name" class="w-full p-2 border rounded" placeholder="Your name" required>
+              <textarea id="review-text" class="w-full p-2 border rounded" placeholder="Write a review..." rows="3" required></textarea>
+              <div class="flex items-center justify-between">
+                <select id="review-rating" class="p-2 border rounded">
+                  <option value="5">5 - Excellent</option>
+                  <option value="4">4 - Good</option>
+                  <option value="3">3 - Okay</option>
+                  <option value="2">2 - Poor</option>
+                  <option value="1">1 - Terrible</option>
+                </select>
+                <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded">Submit Review</button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    `;
+    document.getElementById('product-page-content').innerHTML = html;
+    document.getElementById('product-page').classList.remove('hidden');
+    updateMetaTagsForProduct(p);
+    injectProductPageJsonLd(p);
+    updateBreadcrumbUI(p.category, p);
+
+    // wire buttons
+    document.getElementById('product-add-cart').addEventListener('click', () => { addToCart({...p}); updateCartUI(); });
+    document.getElementById('product-buy').addEventListener('click', () => { injectProductPageJsonLd(p); alert(`Bought ${p.name} for ₹${p.price}`); });
+
+    // wishlist on product page
+    const pw = document.getElementById('product-wishlist');
+    pw.addEventListener('click', () => { toggleWishlist(p.id); pw.setAttribute('aria-pressed', wishlist.includes(p.id)); renderWishlistCount(); });
+
+    // share
+    document.getElementById('product-share').addEventListener('click', () => { shareProduct(p); });
+
+    // reviews
+    renderReviews(p.id);
+    document.getElementById('review-form').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('reviewer-name').value.trim();
+      const text = document.getElementById('review-text').value.trim();
+      const rating = parseInt(document.getElementById('review-rating').value,10) || 5;
+      if(!name || !text) return alert('Please enter name and review');
+      addReview(p.id, {author:name, reviewBody:text, rating, date: new Date().toISOString().split('T')[0]});
+      document.getElementById('review-form').reset();
+      renderReviews(p.id);
+      injectProductPageJsonLd(p);
+    });
+  }
+
+  function closeProductPage(){
+    document.getElementById('product-page').classList.add('hidden');
+    // remove product-level JSON-LD if present
+    const prevProd = document.getElementById('jsonld-product'); if (prevProd) prevProd.remove();
+    // revert meta tags to site defaults
+    updateMetaTagsForProduct(null);
+    injectBreadcrumbJsonLd(activeCategory);
+    updateBreadcrumbUI(activeCategory);
+  }
+
+  // meta helper
+  function updateMetaTagsForProduct(product){
+    const defaults = {
+      title: 'Shop',
+      description: 'My Shop — browse electronics, appliances, fashion & more. Discover daily deals, fast shipping, and secure checkout.',
+      url: location.origin + '/',
+      image: 'https://via.placeholder.com/1200x630?text=My+Shop'
+    };
+    if(product){
+      document.title = `${product.name} — My Shop`;
+      const desc = document.querySelector('meta[name="description"]') || document.createElement('meta'); desc.name='description'; desc.content = `${product.name} — Buy now for ₹${product.price}.`;
+      if(!desc.parentNode) document.head.appendChild(desc);
+      const canonical = document.querySelector('link[rel="canonical"]') || document.createElement('link'); canonical.setAttribute('rel','canonical'); canonical.href = `${location.origin}/product/${slugify(product.name)}-${product.id}`; if(!canonical.parentNode) document.head.appendChild(canonical);
+      // OG/Twitter update
+      const setProp = (prop, value) => { let m = document.querySelector(`meta[property="${prop}"]`); if(!m){ m = document.createElement('meta'); m.setAttribute('property', prop); document.head.appendChild(m);} m.setAttribute('content', value); };
+      setProp('og:title', `${product.name} — My Shop`);
+      setProp('og:description', `${product.name} — Buy now for ₹${product.price}`);
+      setProp('og:image', defaults.image);
+      setProp('og:url', canonical.href);
+      // twitter
+      const setName = (name, value) => { let m = document.querySelector(`meta[name="${name}"]`); if(!m){ m = document.createElement('meta'); m.name = name; document.head.appendChild(m);} m.content = value; };
+      setName('twitter:title', `${product.name} — My Shop`);
+      setName('twitter:description', `${product.name} — Buy for ₹${product.price}`);
+      setName('twitter:image', defaults.image);
+    } else {
+      document.title = defaults.title;
+      const desc = document.querySelector('meta[name="description"]'); if(desc) desc.content = defaults.description;
+      const canonical = document.querySelector('link[rel="canonical"]'); if(canonical) canonical.href = defaults.url;
+      const setPropDefaults = (prop, value) => { const m = document.querySelector(`meta[property="${prop}"]`); if(m) m.setAttribute('content', value); };
+      setPropDefaults('og:title', 'My Shop — Best Deals on Electronics, Fashion & Home');
+      setPropDefaults('og:description', defaults.description);
+      setPropDefaults('og:image', defaults.image);
+      const setNameDefaults = (name, value) => { const m = document.querySelector(`meta[name="${name}"]`); if(m) m.content = value; };
+      setNameDefaults('twitter:title', 'My Shop — Best Deals on Electronics, Fashion & Home');
+      setNameDefaults('twitter:description', defaults.description);
+      setNameDefaults('twitter:image', defaults.image);
+    }
+  }
+
+  // --- Feature helpers: search suggestions, wishlist, reviews, share, and SW ---
+
+  // Ensure wishlist stores numeric IDs for consistent comparisons
+  let wishlist = (JSON.parse(localStorage.getItem('wishlist')) || []).map(Number);
+
+  function renderWishlistCount(){
+    const el = document.getElementById('wishlist-count'); if(!el) return; el.textContent = wishlist.length;
+  }
+
+  function renderWishlistItems(){
+    const container = document.getElementById('wishlist-items'); if(!container) return;
+    container.innerHTML = '';
+    if(!wishlist || wishlist.length === 0){
+      container.innerHTML = '<div class="text-center py-10 flex flex-col items-center h-full justify-center"><span class="text-6xl">💖</span><h3 class="font-bold text-xl mt-4">Your Wishlist is Empty</h3><p class="text-gray-500 dark:text-gray-400 mt-2">Start adding items to your wishlist.</p></div>'; return;
+    }
+    const table = document.createElement('table');
+    table.className = 'w-full text-sm';
+    table.innerHTML = `
+      <thead class="border-b-2 border-gray-200 dark:border-gray-600">
+        <tr>
+          <th class="text-left p-2 font-semibold">Product</th>
+          <th class="text-right p-2 font-semibold">Price</th>
+          <th class="text-center p-2 font-semibold"></th>
+        </tr>
+      </thead>
+      <tbody></tbody>`;
+    container.appendChild(table);
+    const tbody = table.querySelector('tbody');
+    wishlist.forEach(id => {
+      const p = products.find(x => x.id === Number(id));
+      if(!p) { console.warn('Product not found for wishlist ID:', id); return; }
+      const tr = document.createElement('tr');
+      tr.className = 'border-b border-gray-200 dark:border-gray-700';
+      tr.innerHTML = `
+        <td class="p-2 align-middle">
+          <p class="font-semibold">${p.name}</p>
+          <p class="text-xs text-gray-500">₹${p.price}</p>
+        </td>
+        <td class="p-2 font-semibold text-right align-middle">₹${p.price}</td>
+        <td class="p-2 text-center align-middle flex items-center justify-center gap-2">
+          <button class="add-from-wishlist-modal px-3 py-1 text-xs rounded bg-blue-500 text-white hover:bg-blue-600 transition-colors">Add to Cart</button>
+          <button class="remove-wishlist-modal text-gray-400 hover:text-red-500 transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm4 0a1 1 0 012 0v6a1 1 0 11-2 0V8z" clip-rule="evenodd"></path></svg>
+          </button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+      try{
+        tr.querySelector('.remove-wishlist-modal').addEventListener('click', ()=>{ toggleWishlist(p.id); renderWishlistItems(); });
+        tr.querySelector('.add-from-wishlist-modal').addEventListener('click', ()=>{ addToCart(p); toggleWishlist(p.id); renderWishlistItems(); updateCartUI(); });
+      }catch(e){ console.warn('Failed to attach modal listeners:', e); }
+    });
+  }
+
+  function toggleWishlist(id){
+    id = Number(id);
+    if(isNaN(id)) { console.warn('Invalid wishlist ID:', id); return; }
+    const idx = wishlist.indexOf(id);
+    if(idx === -1) wishlist.push(id); else wishlist.splice(idx,1);
+    wishlist = wishlist.map(Number);
+    try{ localStorage.setItem('wishlist', JSON.stringify(wishlist)); }
+    catch(e){ console.warn('Failed to save wishlist to localStorage', e); }
+    renderWishlistCount();
+    renderWishlistItems();
+
+    // animate wishlist count pulse
+    const countEl = document.getElementById('wishlist-count');
+    if(countEl){
+      countEl.classList.add('count-pulse');
+      setTimeout(()=>{ if(countEl) countEl.classList.remove('count-pulse'); }, 700);
+    }
+
+    // animate the heart button on the affected product card
+    try{
+      const productBtn = document.querySelector(`.product-card[data-id="${id}"] .wishlist-btn`);
+      if(productBtn){ productBtn.classList.add('heart-bounce'); setTimeout(()=>{ if(productBtn) productBtn.classList.remove('heart-bounce'); }, 450); }
+    }catch(e){ console.warn('Wishlist animation error:', e); }
+
+    // update wishlist button states on cards
+    try{
+      document.querySelectorAll('.product-card').forEach(card=>{
+        const pid = Number(card.dataset.id);
+        const wb = card.querySelector('.wishlist-btn');
+        if(wb) wb.setAttribute('aria-pressed', wishlist.includes(pid));
+      });
+    }catch(e){ console.warn('Failed to update wishlist button states:', e); }
+  }
+
+  // reviews persistence
+  function getReviewsForProduct(id){
+    try{ return JSON.parse(localStorage.getItem('reviews-'+id)) || []; } catch(e){ return []; }
+  }
+  function addReview(id, review){
+    const list = getReviewsForProduct(id); list.unshift(review); localStorage.setItem('reviews-'+id, JSON.stringify(list));
+  }
+  function renderReviews(id){
+    const container = document.getElementById('product-reviews'); if(!container) return;
+    const items = getReviewsForProduct(id);
+    container.innerHTML = items.length ? items.map(r=>`<div class="border p-2 rounded"><div class="text-sm font-semibold">${r.author} <span class="text-xs text-gray-500">• ${r.date}</span></div><div class="text-sm">${r.reviewBody}</div><div class="text-xs text-yellow-500">${'★'.repeat(Math.max(1,Math.min(5, r.rating)))}</div></div>`).join('') : '<p class="text-sm text-gray-500">No reviews yet — be the first to review.</p>';
+  }
+
+  // search suggestion helpers
+  let suggestionIndex = -1;
+  function showSuggestions(query){
+    const node = document.getElementById('search-suggestions'); if(!node) return; node.innerHTML = '';
+    if(!query || query.length < 2){ node.classList.add('hidden'); return; }
+    const matches = products.filter(p=>p.name.toLowerCase().includes(query.toLowerCase())).slice(0,8);
+    if(matches.length === 0){ node.classList.add('hidden'); return; }
+    node.classList.remove('hidden');
+    matches.forEach((m, idx)=>{
+      const d = document.createElement('div'); d.className = 'px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 cursor-pointer'; d.textContent = m.name; d.setAttribute('role','option'); d.dataset.id = m.id; d.addEventListener('click', ()=>{ location.hash = `#/product/${encodeURIComponent(m.name.toLowerCase().replace(/\s+/g,'-'))}-${m.id}`; document.getElementById('search-suggestions').classList.add('hidden'); });
+      node.appendChild(d);
+    });
+  }
+
+  function handleSearchKeydown(e){
+    const node = document.getElementById('search-suggestions'); if(!node || node.classList.contains('hidden')) return;
+    const items = Array.from(node.children);
+    if(e.key === 'ArrowDown'){ suggestionIndex = Math.min(items.length-1, suggestionIndex+1); items.forEach((it,i)=>it.classList.toggle('bg-gray-100', i===suggestionIndex)); }
+    else if(e.key === 'ArrowUp'){ suggestionIndex = Math.max(0, suggestionIndex-1); items.forEach((it,i)=>it.classList.toggle('bg-gray-100', i===suggestionIndex)); }
+    else if(e.key === 'Enter'){ if(suggestionIndex>=0 && items[suggestionIndex]) items[suggestionIndex].click(); }
+  }
+
+  // Share helper with fallback
+  async function shareProduct(product){
+    const url = `${location.origin}/product/${slugify(product.name)}-${product.id}`;
+    const title = `${product.name} — My Shop`;
+    try{
+      if(navigator.share){ await navigator.share({title, text: product.name, url}); }
+      else{ await navigator.clipboard.writeText(url); alert('Product link copied to clipboard'); }
+    }catch(e){ console.warn('Share failed', e); try{ await navigator.clipboard.writeText(url); alert('Product link copied to clipboard'); }catch(err){ alert('Unable to share'); } }
+  }
+
+  // basic SW registration
+  function registerServiceWorker(){
+    if('serviceWorker' in navigator){ navigator.serviceWorker.register('/service-worker.js').then(reg=>{ console.log('SW registered', reg); }).catch(err=>console.warn('SW registration failed', err)); }
+  }
+
+  // initialize small features
+  function initSearchSuggestions(){
+    const sb = document.getElementById('search-bar'); if(!sb) return;
+    let t = null;
+    sb.addEventListener('input', (e)=>{ suggestionIndex=-1; currentPage=1; clearTimeout(t); t=setTimeout(()=>showSuggestions(e.target.value), 140); renderProducts(activeCategory, sb.value, currentSort); });
+    sb.addEventListener('keydown', handleSearchKeydown);
+    document.addEventListener('click', (e)=>{ if(!e.target.closest('#search-suggestions') && !e.target.closest('#search-bar')) document.getElementById('search-suggestions').classList.add('hidden'); });
+  }
+
+  function initWishlist(){
+    renderWishlistCount();
+    // wire header wishlist button
+    if(wishlistBtn){
+      try{
+        wishlistBtn.addEventListener('click', ()=>{
+          if(wishlistModal){ wishlistModal.classList.remove('hidden'); }
+          if(pageContent){ pageContent.classList.add('blurred'); }
+          if(wishlistSidebar){ wishlistSidebar.classList.remove('translate-x-full'); wishlistSidebar.classList.add('wishlist-open'); }
+          renderWishlistItems();
+        });
+      }catch(e){ console.warn('Failed to wire wishlist button:', e); }
+    }
+    // open wishlist page link inside modal if present
+    const openWishlistPageBtn = document.getElementById('open-wishlist-page');
+    if(openWishlistPageBtn){
+      try{
+        openWishlistPageBtn.addEventListener('click', ()=>{ if(wishlistModal) wishlistModal.classList.add('hidden'); if(wishlistSidebar) wishlistSidebar.classList.add('translate-x-full'); location.hash = '#/wishlist'; });
+      }catch(e){ console.warn('Failed to wire open wishlist page button:', e); }
+    }
+    // close wiring
+    if(closeWishlist){
+      try{
+        closeWishlist.addEventListener('click', ()=>{
+          if(wishlistSidebar){ wishlistSidebar.classList.remove('wishlist-open'); wishlistSidebar.classList.add('translate-x-full'); }
+          setTimeout(()=>{ if(wishlistModal) wishlistModal.classList.add('hidden'); if(pageContent) pageContent.classList.remove('blurred'); }, 300);
+        });
+      }catch(e){ console.warn('Failed to wire close wishlist button:', e); }
+    }
+    if(wishlistModal){
+      try{
+        wishlistModal.addEventListener('click', (event)=>{ if(event.target === wishlistModal && closeWishlist) closeWishlist.click(); });
+      }catch(e){ console.warn('Failed to wire wishlist modal backdrop:', e); }
+    }
+    // initial render
+    renderWishlistItems();
+  }
+
+  // wishlist templates and social sharing
+  function shareSocialMedia(){
+    const filtered = getFilteredWishlist();
+    const total = filtered.reduce((sum, p) => sum + p.price, 0);
+    const text = `Check out my wishlist! ${filtered.length} items totaling ₹${total.toFixed(2)}\\n\\n${filtered.map((p, i) => `${i+1}. ${p.name} - ₹${p.price}`).join('\\n')}\\n\\n#Wishlist #Shopping #MyWishlist`;
+    const url = location.href;
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(text + '\\n' + url)}`;
+    const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+    const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+    const popup = document.createElement('div');
+    popup.className = 'fixed inset-0 bg-black bg-opacity-50 z-60 flex items-center justify-center';
+    popup.innerHTML = `<div class="bg-white dark:bg-gray-800 rounded-lg p-6 w-80"><h3 class="font-bold text-lg mb-4">Share Wishlist</h3><div class="space-y-2"><a href="${waUrl}" target="_blank" class="block w-full p-3 bg-green-500 text-white rounded text-center hover:bg-green-600 transition-colors">💬 WhatsApp</a><a href="${twitterUrl}" target="_blank" class="block w-full p-3 bg-blue-400 text-white rounded text-center hover:bg-blue-500 transition-colors">𝕏 Twitter</a><a href="${fbUrl}" target="_blank" class="block w-full p-3 bg-blue-600 text-white rounded text-center hover:bg-blue-700 transition-colors">f Facebook</a><button onclick="this.closest('.fixed').remove()" class="block w-full p-3 bg-gray-300 dark:bg-gray-600 rounded text-center hover:bg-gray-400 transition-colors">Close</button></div></div>`;
+    document.body.appendChild(popup);
+    popup.addEventListener('click', (e)=>{ if(e.target === popup) popup.remove(); });
+  }
+
+  function createWishlistTemplate(templateType){
+    if(!templateType) return alert('Please select a template');
+    const templates = {
+      birthday: { name: 'Birthday Wishlist', emoji: '🎂', desc: 'What I want for my birthday' },
+      anniversary: { name: 'Anniversary Wishlist', emoji: '💍', desc: 'Items for our anniversary' },
+      wedding: { name: 'Wedding Registry', emoji: '💒', desc: 'Items we need for our wedding' },
+      holiday: { name: 'Holiday Wishlist', emoji: '🎄', desc: 'Holiday gift ideas' }
+    };
+    const t = templates[templateType];
+    const link = `${location.origin}${location.pathname}#/wishlist?template=${templateType}`;
+    const msg = `Created: ${t.emoji} ${t.name}\\n${t.desc}\\n\\nShare: ${link}`;
+    alert(msg);
+    navigator.clipboard.writeText(link).then(()=>alert('Shareable link copied!')).catch(e=>console.warn('Copy failed', e));
+  }
+
+  // routing
+  function renderWishlistPage(){
+    const page = document.getElementById('wishlist-page'); if(!page) return;
+    const itemsContainer = document.getElementById('wishlist-page-items'); if(!itemsContainer) return;
+    const emptyEl = document.getElementById('wishlist-empty'); if(!emptyEl) return;
+    itemsContainer.innerHTML = '';
+    const list = wishlist || [];
+    if(!list.length){ emptyEl.style.display = 'block'; return; } else { emptyEl.style.display = 'none'; }
+    const table = document.createElement('table');
+    table.className = 'w-full text-sm';
+    table.innerHTML = `
+      <thead class="border-b-2 border-gray-200 dark:border-gray-600">
+        <tr>
+          <th class="text-left p-2 font-semibold">Product</th>
+          <th class="text-right p-2 font-semibold">Price</th>
+          <th class="text-center p-2 font-semibold"></th>
+        </tr>
+      </thead>
+      <tbody></tbody>`;
+    itemsContainer.appendChild(table);
+    const tbody = table.querySelector('tbody');
+    list.forEach(id => {
+      const p = products.find(x => x.id === Number(id)); if(!p) return;
+      const tr = document.createElement('tr');
+      tr.className = 'border-b border-gray-200 dark:border-gray-700';
+      tr.innerHTML = `
+        <td class="p-2 align-middle">
+          <p class="font-semibold">${p.name}</p>
+          <p class="text-xs text-gray-500">₹${p.price}</p>
+        </td>
+        <td class="p-2 font-semibold text-right align-middle">₹${p.price}</td>
+        <td class="p-2 text-center align-middle flex items-center justify-center gap-2">
+          <button class="add-from-wishlist-page px-3 py-1 text-xs rounded bg-blue-500 text-white hover:bg-blue-600 transition-colors">Add to Cart</button>
+          <button class="remove-wishlist-page text-gray-400 hover:text-red-500 transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm4 0a1 1 0 012 0v6a1 1 0 11-2 0V8z" clip-rule="evenodd"></path></svg>
+          </button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+      try{
+        tr.querySelector('.remove-wishlist-page').addEventListener('click', ()=>{ toggleWishlist(p.id); renderWishlistPage(); });
+        tr.querySelector('.add-from-wishlist-page').addEventListener('click', ()=>{ addToCart(p); toggleWishlist(p.id); updateCartUI(); renderWishlistPage(); });
+      }catch(e){ console.warn('Failed to attach wishlist page listeners', e); }
+    });
+  }
+
+  function handleHash(){
+    const hash = location.hash || '#/';
+    // hide wishlist page by default
+    const wishlistPage = document.getElementById('wishlist-page'); if(wishlistPage) wishlistPage.classList.add('hidden');
+    if(hash.startsWith('#/product/')){
+      const slug = hash.replace('#/product/','');
+      const parts = slug.split('-');
+      const id = parseInt(parts[parts.length-1]);
+      if(!isNaN(id)) { renderProductPageById(id); if(wishlistPage) wishlistPage.classList.add('hidden'); }
+    } else if(hash.startsWith('#/category/')){
+      const catSlug = decodeURIComponent(hash.replace('#/category/',''));
+      const category = products.find(p=>slugify(p.category)===catSlug)?.category || catSlug;
+      filterCategory(category);
+      document.getElementById('product-page').classList.add('hidden');
+      updateBreadcrumbUI(category);
+    } else if(hash === '#/wishlist' || hash.startsWith('#/wishlist')){
+      // show wishlist page
+      if(wishlistPage){ wishlistPage.classList.remove('hidden'); }
+      renderWishlistPageWithPagination();
+      // hide product page
+      document.getElementById('product-page').classList.add('hidden');
+      updateBreadcrumbUI('Wishlist');
+      // wire controls
+      const searchEl = document.getElementById('wishlist-search');
+      const sortEl = document.getElementById('wishlist-sort');
+      if(searchEl){
+        searchEl.value = wishlistSearchTerm;
+        searchEl.addEventListener('input', (e)=>{ wishlistSearchTerm = e.target.value; wishlistPageNum = 1; renderWishlistPageWithPagination(); });
+      }
+      if(sortEl){
+        sortEl.value = wishlistSortBy;
+        sortEl.addEventListener('change', (e)=>{ wishlistSortBy = e.target.value; wishlistPageNum = 1; renderWishlistPageWithPagination(); });
+      }
+      const exportBtn = document.getElementById('wishlist-export');
+      if(exportBtn) exportBtn.addEventListener('click', exportWishlist);
+      const shareBtn = document.getElementById('wishlist-share');
+      if(shareBtn) shareBtn.addEventListener('click', shareWishlist);
+      const templateEl = document.getElementById('wishlist-template');
+      if(templateEl) templateEl.addEventListener('change', (e)=>{ if(e.target.value) createWishlistTemplate(e.target.value); e.target.value = ''; });
+      const socialBtn = document.getElementById('wishlist-share-social');
+      if(socialBtn) socialBtn.addEventListener('click', shareSocialMedia);
+    } else {
+      filterCategory('all');
+      document.getElementById('product-page').classList.add('hidden');
+      updateBreadcrumbUI('all');
+    }
+  }
+  window.addEventListener('hashchange', handleHash);
+  document.getElementById('product-page-close').addEventListener('click', () => { location.hash = '#/'; closeProductPage(); });
+  // wire wishlist page close
+  const wishlistPageClose = document.getElementById('wishlist-page-close'); if(wishlistPageClose) wishlistPageClose.addEventListener('click', ()=>{ location.hash = '#/'; document.getElementById('wishlist-page').classList.add('hidden'); });
+  // initialize
   generateProducts();
-  renderCategoryButtons(); 
-  renderTrendingProducts(); 
+  renderCategoryButtons();
+  renderTrendingProducts();
   renderDealsOfTheDay();
   renderSeasonalOffers();
+  // pagination + initial page
+  currentPage = 1;
   renderProducts(activeCategory, searchBar.value, (localStorage.getItem('productSort') || 'none'));
-      updateCategoryButtons();
-      updateCartUI();
+  // process any existing hash on load
+  handleHash();
     });
+
+  // Local runtime validation for JSON-LD and OG/meta tags (useful before deploying)
+  function exportSeoPayloads(){
+    // Collect all <script type="application/ld+json"> blocks and offered ItemList payloads
+    const scripts = Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
+      .map(s=>({id: s.id||null, json: JSON.parse(s.textContent)}));
+    const blob = new Blob([JSON.stringify(scripts, null, 2)], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'seo_payloads_export.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 2000);
+  }
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const exportBtn = document.getElementById('seo-export');
+    if(exportBtn) exportBtn.addEventListener('click', exportSeoPayloads);
+  });
+  injectProductJsonLd(products);
+  injectBreadcrumbJsonLd(activeCategory);
+  updateBreadcrumbUI(activeCategory);
+  updateCategoryButtons();
+  updateCartUI();
+  // init feature helpers
+  initSearchSuggestions();
+  initWishlist();
+  // wire load-more
+  const loadMoreBtn = document.getElementById('load-more'); if(loadMoreBtn) loadMoreBtn.addEventListener('click', ()=>{ currentPage++; renderProducts(activeCategory, searchBar.value, (localStorage.getItem('productSort') || 'none')); });
+  // register SW (best-effort)
+  registerServiceWorker();
+  // process any existing hash on load
+  handleHash();
+
+  // Local runtime validation for JSON-LD and OG/meta tags (useful before deploying)
+  function runLocalValidation(){
+    const out = [];
+    const scripts = Array.from(document.querySelectorAll('script[type="application/ld+json"]'));
+    out.push({level:'ok', msg:`Found ${scripts.length} application/ld+json scripts`});
+    let hasBreadcrumb=false, productCount=0, hasItemList=false;
+    scripts.forEach((s, idx)=>{
+      try{
+        const data = JSON.parse(s.textContent);
+        const items = data['@graph'] ? (Array.isArray(data['@graph'])?data['@graph']:[data['@graph']]) : (Array.isArray(data)?data:data?[data]:[]);
+        items.forEach(item=>{
+          const t = (item['@type']||'').toString();
+          if(/breadcrumb/i.test(t) || (item['@type']&&item['@type']==='BreadcrumbList')) hasBreadcrumb=true;
+          if(/itemlist/i.test(t) || (item['@type']&&item['@type']==='ItemList')) hasItemList=true;
+          if(/product/i.test(t)){
+            productCount++;
+            if(!item.name) out.push({level:'error', msg:`Product in script ${idx+1} missing name`});
+            if(!item.image) out.push({level:'warn', msg:`Product in script ${idx+1} missing image`});
+            if(!item.offers || !item.offers.price) out.push({level:'warn', msg:`Product in script ${idx+1} missing price in offers`});
+            if(item.offers && item.offers.availability && !/schema.org\/(InStock|OutOfStock|PreOrder)/i.test(item.offers.availability)) out.push({level:'warn', msg:`Product in script ${idx+1} has non-standard availability value`});
+          }
+        });
+      }catch(e){ out.push({level:'error', msg:`JSON parse error in script ${idx+1}: ${e.message}`}); }
+    });
+    if(!hasBreadcrumb) out.push({level:'warn', msg:'No BreadcrumbList JSON-LD found'});
+    if(!hasItemList) out.push({level:'warn', msg:'No ItemList JSON-LD found (recommended for listings)'});
+    if(productCount===0) out.push({level:'warn', msg:'No Product objects found in JSON-LD'});
+    // OG checks
+    ['og:title','og:description','og:image','og:url'].forEach(name=>{
+      const m = document.querySelector(`meta[property="${name}"], meta[name="${name}"]`);
+      if(!m) out.push({level:'warn', msg:`Missing meta ${name}`});
+    });
+    // check for image dimensions meta
+    const ogWidth = document.querySelector('meta[property="og:image:width"]');
+    const ogHeight = document.querySelector('meta[property="og:image:height"]');
+    if(!ogWidth || !ogHeight) out.push({level:'warn', msg:'og:image width/height meta are missing — useful for precise social previews'});
+
+    // check for manifest & favicon
+    const manifestLink = document.querySelector('link[rel="manifest"]');
+    if(!manifestLink) out.push({level:'warn', msg:'No manifest.json link found — consider adding a web app manifest'});
+    else {
+      // try to fetch the manifest to ensure accessible (works if site deployed)
+      fetch(manifestLink.href).then(res=>{ if(!res.ok) out.push({level:'warn', msg:`manifest.json found but returned ${res.status}`}); }).catch(()=>{ out.push({level:'warn', msg:'manifest.json fetch failed (may be unavailable in local file view)'}); });
+    }
+    const icon = document.querySelector('link[rel~="icon"]'); if(!icon) out.push({level:'warn', msg:'No favicon link found (add /favicon.ico or an icon)'});
+
+    // present results
+    const container = document.getElementById('seo-results');
+    if(!container) return;
+    container.innerHTML = '';
+    const ul = document.createElement('ul');
+    out.forEach(r=>{ const li=document.createElement('li'); li.className=r.level; li.textContent = (r.level==='ok'? '✅ ':'') + r.msg; ul.appendChild(li); console[r.level==='error'?'error':(r.level==='warn'?'warn':'log')](r.msg); });
+    container.appendChild(ul);
+  }
+
+  // wire SEO panel toggle
+  const seoToggle = document.getElementById('seo-toggle');
+  const seoPanel = document.getElementById('seo-diagnostics');
+  if(seoToggle && seoPanel){
+    seoToggle.addEventListener('click', ()=>{
+      const open = seoPanel.hasAttribute('hidden');
+      if(open){ seoPanel.removeAttribute('hidden'); seoPanel.setAttribute('aria-hidden','false'); seoToggle.setAttribute('aria-expanded','true'); runLocalValidation(); } else { seoPanel.setAttribute('hidden',''); seoPanel.setAttribute('aria-hidden','true'); seoToggle.setAttribute('aria-expanded','false'); }
+    });
+
+    // copy report
+    const seoCopyBtn = document.getElementById('seo-copy-report');
+    const seoExportBtn = document.getElementById('seo-export-product-json');
+    const seoExportAllBtn = document.getElementById('seo-export-all-json');
+    const seoOutput = document.getElementById('seo-export-output');
+
+    seoCopyBtn.addEventListener('click', ()=>{
+      // regenerate report to capture latest
+      const resultsNode = document.getElementById('seo-results');
+      runLocalValidation();
+      setTimeout(()=>{
+        const text = Array.from(resultsNode.querySelectorAll('li')).map(li=>li.textContent).join('\n');
+        navigator.clipboard.writeText(text).then(()=>alert('Report copied to clipboard'));
+      }, 150);
+    });
+
+    seoExportBtn.addEventListener('click', ()=>{
+      // try to export product-level JSON-LD if available, otherwise export first product
+      const prodScript = document.getElementById('jsonld-product');
+      let payload = null;
+      if(prodScript){ payload = prodScript.textContent; }
+      else if (products && products.length>0){
+        // build JSON-LD for first product
+        const p = products[0];
+        const can = `${location.origin}/product/${slugify(p.name)}-${p.id}`;
+        const jsonLd = {"@context":"https://schema.org","@type":"Product","name":p.name,"image":`https://via.placeholder.com/600x400?text=${encodeURIComponent(p.name)}`,"description":`${p.name} — available at My Shop.`,"sku":"SKU-"+p.id,"url":can,"offers":{"@type":"Offer","priceCurrency":"INR","price":(p.price?String(p.price):"0"),"availability":(p.id%7===0?"https://schema.org/OutOfStock":"https://schema.org/InStock")}};
+        payload = JSON.stringify(jsonLd, null, 2);
+      }
+      if(payload){ seoOutput.hidden = false; seoOutput.value = payload; navigator.clipboard.writeText(payload).then(()=>alert('Product JSON-LD copied to clipboard')); }
+      else { alert('No product JSON-LD available to export.'); }
+    });
+
+    seoExportAllBtn.addEventListener('click', ()=>{
+      // export the products JSON-LD (up to 50)
+      const items = products.slice(0,50).map(p=>({"@type":"Product","name":p.name,"image":`https://via.placeholder.com/600x400?text=${encodeURIComponent(p.name)}`,"description":`${p.name} — available at My Shop.`,"sku":`SKU-${p.id}`,'offers':{"@type":"Offer","priceCurrency":"INR","price":(p.price?String(p.price):"0"),"availability":(p.id%7===0?"https://schema.org/OutOfStock":"https://schema.org/InStock")},"url":`${location.origin}/product/${slugify(p.name)}-${p.id}` }));
+      const payload = JSON.stringify({"@context":"https://schema.org","@graph":items}, null, 2);
+      seoOutput.hidden = false; seoOutput.value = payload; navigator.clipboard.writeText(payload).then(()=>alert('Products JSON-LD copied to clipboard'));
+    });
+  }
+
+  // initial pass
+  runLocalValidation();
   </script>
 </body>
 </html>
